@@ -1,10 +1,14 @@
+import axios from 'axios';
 import api from './api';
 import Cookies from 'js-cookie';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 export interface User {
   id: number;
   name: string;
   email: string;
+  role: string;
   email_verified_at?: string;
   created_at: string;
   updated_at: string;
@@ -24,14 +28,15 @@ export interface RegisterData {
 
 // Get CSRF cookie (required for Laravel Sanctum)
 export const getCsrfCookie = async () => {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-  await api.get(`${API_BASE_URL}/sanctum/csrf-cookie`);
+  await axios.get(`${API_BASE_URL}/sanctum/csrf-cookie`, {
+    withCredentials: true,
+  });
 };
 
 // Login user
-export const login = async (credentials: LoginCredentials): Promise<User> => {
+export const login = async (email: string, password: string): Promise<User> => {
   await getCsrfCookie();
-  const response = await api.post('/login', credentials);
+  const response = await api.post('/login', { email, password });
   
   // Store token if provided
   if (response.data.token) {
@@ -42,9 +47,9 @@ export const login = async (credentials: LoginCredentials): Promise<User> => {
 };
 
 // Register user
-export const register = async (data: RegisterData): Promise<User> => {
+export const register = async (name: string, email: string, password: string, password_confirmation: string): Promise<User> => {
   await getCsrfCookie();
-  const response = await api.post('/register', data);
+  const response = await api.post('/register', { name, email, password, password_confirmation });
   
   // Store token if provided
   if (response.data.token) {

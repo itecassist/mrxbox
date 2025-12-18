@@ -1,65 +1,415 @@
-import Image from "next/image";
+import { Metadata } from 'next';
+import Link from 'next/link';
+import FitmaxLayout from '@/components/FitmaxLayout';
+import CrossfitSlider from '@/components/CrossfitSlider';
+
+export const metadata: Metadata = {
+  title: 'Push Yourself - Mrxbox Fitness',
+  description: 'Welcome to Mrxbox Fitness - Your ultimate fitness destination',
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <FitmaxLayout>
+      {/* Hero Slider Section */}
+      <CrossfitSlider />
+
+      {/* Crossfit Services Section */}
+      <section className="s-crossfit">
+        <div className="container">
+          <img
+            src="/assets/img/placeholder-all.png"
+            data-src="/assets/img/group-circle-2.svg"
+            alt="img"
+            className="crossfit-icon-1 rx-lazy"
+          />
+          <img
+            src="/assets/img/placeholder-all.png"
+            data-src="/assets/img/line-red-1.svg"
+            alt="img"
+            className="crossfit-icon-2 rx-lazy"
+          />
+          <img
+            src="/assets/img/placeholder-all.png"
+            data-src="/assets/img/tringle-about-top.svg"
+            alt="img"
+            className="crossfit-icon-3 rx-lazy"
+          />
+          <h2 className="title-decor">
+            Welcome To <span>Crossfit</span>
+          </h2>
+          <p className="slogan">
+            Maecenas consequat ex id lobortis venenatis. Mauris id erat enim.
+            Morbi dolor dolor, auctor tincidunt lorem ut, venenatis dapibus miq.
           </p>
+          <div className="row">
+            <div className="col-md-4 crossfit-col">
+              <div className="crossfit-item">
+                <img
+                  className="rx-lazy"
+                  src="/assets/img/placeholder-all.png"
+                  data-src="/assets/img/serv-1.svg"
+                  alt="img"
+                />
+                <h3>body bulding</h3>
+                <p>
+                  Sed ut perspiciatis unde omnis iste natus error sit
+                  voluptatem accusantium doloremque laudantium, totam rem
+                  aperiam.
+                </p>
+                <Link className="btn" href="/programs">
+                  view Schedule
+                </Link>
+              </div>
+            </div>
+            <div className="col-md-4 crossfit-col">
+              <div className="crossfit-item">
+                <img
+                  className="rx-lazy"
+                  src="/assets/img/placeholder-all.png"
+                  data-src="/assets/img/serv-2.svg"
+                  alt="img"
+                />
+                <h3>group workouts</h3>
+                <p>
+                  Sed ut perspiciatis unde omnis iste natus error sit
+                  voluptatem accusantium doloremque laudantium, totam rem
+                  aperiam.
+                </p>
+                <Link className="btn" href="/programs">
+                  view Schedule
+                </Link>
+              </div>
+            </div>
+            <div className="col-md-4 crossfit-col">
+              <div className="crossfit-item">
+                <img
+                  className="rx-lazy"
+                  src="/assets/img/placeholder-all.png"
+                  data-src="/assets/img/serv-3.svg"
+                  alt="img"
+                />
+                <h3>boxing</h3>
+                <p>
+                  Sed ut perspiciatis unde omnis iste natus error sit
+                  voluptatem accusantium doloremque laudantium, totam rem
+                  aperiam.
+                </p>
+                <Link className="btn" href="/programs">
+                  view Schedule
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Programs Section */}
+      <section
+        className="s-our-programs"
+        style={{ backgroundImage: 'url(/assets/img/bg-programs.jpg)' }}
+      >
+        <div className="mask"></div>
+        <div
+          className="our-programs-effect"
+          style={{ backgroundImage: 'url(/assets/img/bg-programs.svg)' }}
+        ></div>
+        <div className="container">
+          <h2 className="title-decor">
+            Our <span>Programs</span>
+          </h2>
+          <p className="slogan">
+            Maecenas consequat ex id lobortis venenatis. Mauris id erat enim.
+            Morbi dolor dolor, auctor tincidunt lorem ut, venenatis dapibus miq.
+          </p>
+          <div className="row">
+            <div className="col-sm-6 col-md-3 program-col">
+              <div className="program-item">
+                <div
+                  className="program-item-front"
+                  style={{ backgroundImage: 'url(/assets/img/programs-1.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>Personal trainer</h3>
+                  </div>
+                </div>
+                <div
+                  className="program-item-back"
+                  style={{ backgroundImage: 'url(/assets/img/programs-1.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>Personal trainer</h3>
+                    <Link href="/programs" className="btn">
+                      More
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-sm-6 col-md-3 program-col">
+              <div className="program-item">
+                <div
+                  className="program-item-front"
+                  style={{ backgroundImage: 'url(/assets/img/programs-2.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>Free workout</h3>
+                  </div>
+                </div>
+                <div
+                  className="program-item-back"
+                  style={{ backgroundImage: 'url(/assets/img/programs-2.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>Free workout</h3>
+                    <Link href="/programs" className="btn">
+                      More
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-sm-6 col-md-3 program-col">
+              <div className="program-item">
+                <div
+                  className="program-item-front"
+                  style={{ backgroundImage: 'url(/assets/img/programs-3.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>CrossFit</h3>
+                  </div>
+                </div>
+                <div
+                  className="program-item-back"
+                  style={{ backgroundImage: 'url(/assets/img/programs-3.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>CrossFit</h3>
+                    <Link href="/programs" className="btn">
+                      More
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-sm-6 col-md-3 program-col">
+              <div className="program-item">
+                <div
+                  className="program-item-front"
+                  style={{ backgroundImage: 'url(/assets/img/programs-4.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>Martial Arts</h3>
+                  </div>
+                </div>
+                <div
+                  className="program-item-back"
+                  style={{ backgroundImage: 'url(/assets/img/programs-4.jpg)' }}
+                >
+                  <div className="program-item-inner">
+                    <h3>Martial Arts</h3>
+                    <Link href="/programs" className="btn">
+                      More
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Trainers Section */}
+      <section
+        className="s-out-trainer"
+        style={{ backgroundImage: 'url(/assets/img/bg-contacts.svg)' }}
+      >
+        <div className="container">
+          <h2 className="title-decor">
+            Our <span>Trainer</span>
+          </h2>
+          <p className="slogan">
+            Maecenas consequat ex id lobortis venenatis. Mauris id erat enim.
+            Morbi dolor dolor, auctor tincidunt lorem ut, venenatis dapibus miq.
+          </p>
+          <div className="row">
+            <div className="col-md-6 out-trainer-col">
+              <div className="out-trainer-item">
+                <Link href="/trainers" className="out-trainer-img">
+                  <img
+                    className="rx-lazy"
+                    src="/assets/img/placeholder-all.png"
+                    data-src="/assets/img/trainer-1.jpg"
+                    alt="img"
+                  />
+                </Link>
+                <div className="out-trainer-info">
+                  <h3>
+                    <Link href="/trainers">Sam piters</Link>
+                  </h3>
+                  <div className="prof">Weightlifting</div>
+                  <p>
+                    Maecenas consequat ex id lobortis venenatis. Mauris id erat
+                    enim. Morbi dolor dolor, auctor tincidunt lorem ut,
+                    venenatis dapibus miq.
+                  </p>
+                  <ul className="social-list">
+                    <li>
+                      <a target="_blank" href="https://www.facebook.com">
+                        <i className="fa fa-facebook" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a target="_blank" href="https://twitter.com">
+                        <i className="fa fa-twitter" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a target="_blank" href="https://www.youtube.com">
+                        <i className="fa fa-youtube" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a target="_blank" href="https://www.instagram.com">
+                        <i className="fa fa-instagram" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-6 out-trainer-col">
+              <div className="out-trainer-item">
+                <Link href="/trainers" className="out-trainer-img">
+                  <img
+                    className="rx-lazy"
+                    src="/assets/img/placeholder-all.png"
+                    data-src="/assets/img/trainer-2.jpg"
+                    alt="img"
+                  />
+                </Link>
+                <div className="out-trainer-info">
+                  <h3>
+                    <Link href="/trainers">kim piters</Link>
+                  </h3>
+                  <div className="prof">Weightlifting</div>
+                  <p>
+                    Maecenas consequat ex id lobortis venenatis. Mauris id erat
+                    enim. Morbi dolor dolor, auctor tincidunt lorem ut,
+                    venenatis dapibus miq.
+                  </p>
+                  <ul className="social-list">
+                    <li>
+                      <a target="_blank" href="https://www.facebook.com">
+                        <i className="fa fa-facebook" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a target="_blank" href="https://twitter.com">
+                        <i className="fa fa-twitter" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a target="_blank" href="https://www.youtube.com">
+                        <i className="fa fa-youtube" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a target="_blank" href="https://www.instagram.com">
+                        <i className="fa fa-instagram" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Club Cards / Pricing Section */}
+      <section className="s-club-cards">
+        <div className="container">
+          <h2 className="title-decor">
+            Club <span>Cards</span>
+          </h2>
+          <p className="slogan">
+            Maecenas consequat ex id lobortis venenatis. Mauris id erat enim.
+            Morbi dolor dolor, auctor tincidunt lorem ut, venenatis dapibus miq.
+          </p>
+          <div className="row">
+            <div className="col-md-4 club-card-col">
+              <div
+                className="club-card-item"
+                style={{ backgroundImage: 'url(/assets/img/bg-price-1.svg)' }}
+              >
+                <div className="price-cover">
+                  <div className="price">40</div>
+                  <div className="date">
+                    <span>99</span>3 months
+                  </div>
+                </div>
+                <ul className="list">
+                  <li>Maecenas consequat</li>
+                  <li>ex id lobortis venenatis</li>
+                  <li>Mauris id erat enim</li>
+                  <li className="item-excluded">Morbi dolor dolortin</li>
+                  <li className="item-excluded">lorem ut, venenatis dapibus mi</li>
+                </ul>
+                <Link href="/programs" className="btn">
+                  order now
+                </Link>
+              </div>
+            </div>
+            <div className="col-md-4 club-card-col">
+              <div
+                className="club-card-item"
+                style={{ backgroundImage: 'url(/assets/img/bg-price-2.svg)' }}
+              >
+                <div className="price-cover">
+                  <div className="price">70</div>
+                  <div className="date">
+                    <span>99</span>6 months
+                  </div>
+                </div>
+                <ul className="list">
+                  <li>Maecenas consequat</li>
+                  <li>ex id lobortis venenatis</li>
+                  <li>Mauris id erat enim</li>
+                  <li>Morbi dolor dolortin</li>
+                  <li className="item-excluded">lorem ut, venenatis dapibus mi</li>
+                </ul>
+                <Link href="/programs" className="btn">
+                  order now
+                </Link>
+              </div>
+            </div>
+            <div className="col-md-4 club-card-col">
+              <div
+                className="club-card-item"
+                style={{ backgroundImage: 'url(/assets/img/bg-price-3.svg)' }}
+              >
+                <div className="price-cover">
+                  <div className="price">99</div>
+                  <div className="date">
+                    <span>99</span>12 months
+                  </div>
+                </div>
+                <ul className="list">
+                  <li>Maecenas consequat</li>
+                  <li>ex id lobortis venenatis</li>
+                  <li>Mauris id erat enim</li>
+                  <li>Morbi dolor dolortin</li>
+                  <li>lorem ut, venenatis dapibus mi</li>
+                </ul>
+                <Link href="/programs" className="btn">
+                  order now
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </FitmaxLayout>
   );
 }

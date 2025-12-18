@@ -14,13 +14,20 @@ export const api = axios.create({
   withCredentials: true, // Important for CORS with credentials
 });
 
-// Request interceptor to add auth token
+// Request interceptor to add auth token and CSRF token
 api.interceptors.request.use(
   (config) => {
     const token = Cookies.get('auth_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    
+    // Add XSRF token from cookie for Laravel Sanctum
+    const xsrfToken = Cookies.get('XSRF-TOKEN');
+    if (xsrfToken) {
+      config.headers['X-XSRF-TOKEN'] = decodeURIComponent(xsrfToken);
+    }
+    
     return config;
   },
   (error) => {
