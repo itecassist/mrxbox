@@ -16,11 +16,21 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
+            ['email' => 'a@a.com'],
             [
                 'name' => 'Test User',
                 'password' => 'password',
                 'email_verified_at' => now(),
+                'role' => 'admin',
+            ]
+        );
+        User::firstOrCreate(
+            ['email' => 'u@a.com'],
+            [
+                'name' => 'Normal User',
+                'password' => 'password',
+                'email_verified_at' => now(),
+                'role' => 'client',
             ]
         );
     }
